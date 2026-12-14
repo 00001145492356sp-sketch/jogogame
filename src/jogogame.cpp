@@ -1,4 +1,5 @@
 #include <windows.h>
+#include <shellapi.h>
 #include <string>
 #include <vector>
 #include <cstdio>
@@ -11,6 +12,7 @@ struct RectObject {
 
 static const int WIDTH = 640;
 static const int HEIGHT = 480;
+static const char* WEB_GAME_URL = "https://mini-w--ghosto.on.websim.com/";
 static HWND g_window;
 static RectObject player{300, 220, 24, 24};
 static RectObject coin{120, 100, 18, 18};
@@ -24,6 +26,14 @@ static int lives = 3;
 static bool keys[256] = {};
 static bool gameOver = false;
 static bool won = false;
+
+static void openWebGame() {
+    HINSTANCE result = ShellExecuteA(nullptr, "open", WEB_GAME_URL, nullptr, nullptr, SW_SHOWNORMAL);
+    if (reinterpret_cast<INT_PTR>(result) <= 32) {
+        MessageBoxA(g_window, "Nao foi possivel abrir o jogo web. Verifique a conexao e o navegador.",
+                    "JogoGame", MB_OK | MB_ICONERROR);
+    }
+}
 
 static int randomRange(int max) {
     return rand() % max;
@@ -62,6 +72,7 @@ static void updateGame() {
     if (keys[VK_RIGHT] || keys['D']) player.x += speed;
     if (keys[VK_UP] || keys['W']) player.y -= speed;
     if (keys[VK_DOWN] || keys['S']) player.y += speed;
+    if (keys['E']) openWebGame();
     if (player.x < 0) player.x = 0;
     if (player.y < 28) player.y = 28;
     if (player.x + player.w > WIDTH) player.x = WIDTH - player.w;
@@ -122,6 +133,14 @@ static void paintWindow(HDC hdc) {
                   coinCount, lives);
     TextOutA(hdc, 12, 8, text, static_cast<int>(strlen(text)));
 
+    HBRUSH buttonBrush = CreateSolidBrush(RGB(42, 116, 196));
+    RECT buttonRect{455, 3, 632, 26};
+    FillRect(hdc, &buttonRect, buttonBrush);
+    DeleteObject(buttonBrush);
+    SetTextColor(hdc, RGB(255, 255, 255));
+    const char* buttonText = "Abrir jogo web";
+    TextOutA(hdc, 490, 8, buttonText, static_cast<int>(strlen(buttonText)));
+
     if (won || gameOver) {
         const char* title = won ? "VITORIA!" : "FIM DE JOGO";
         const char* hint = "Pressione R para jogar novamente";
@@ -148,6 +167,12 @@ static LRESULT CALLBACK windowProc(HWND hwnd, UINT message, WPARAM wParam, LPARA
         case WM_KEYUP:
             keys[wParam & 255] = false;
             return 0;
+        case WM_LBUTTONUP: {
+            int x = LOWORD(lParam);
+            int y = HIWORD(lParam);
+            if (x >= 455 && x <= 632 && y >= 3 && y <= 26) openWebGame();
+            return 0;
+        }
         case WM_PAINT: {
             PAINTSTRUCT ps;
             HDC hdc = BeginPaint(hwnd, &ps);

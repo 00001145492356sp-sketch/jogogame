@@ -8,6 +8,9 @@ Jogo para Windows compilado como executavel nativo `.exe`.
 - Recolha 10 moedas douradas.
 - Evite os inimigos vermelhos.
 - Pressione R para reiniciar quando o jogo terminar.
+- Pressione E ou clique em **Abrir jogo web** para abrir o jogo online indicado.
+
+O jogo web abre no navegador padrao do Windows e requer conexao com a internet.
 
 ## Download
 
