@@ -72,7 +72,6 @@ static void updateGame() {
     if (keys[VK_RIGHT] || keys['D']) player.x += speed;
     if (keys[VK_UP] || keys['W']) player.y -= speed;
     if (keys[VK_DOWN] || keys['S']) player.y += speed;
-    if (keys['E']) openWebGame();
     if (player.x < 0) player.x = 0;
     if (player.y < 28) player.y = 28;
     if (player.x + player.w > WIDTH) player.x = WIDTH - player.w;
@@ -163,6 +162,7 @@ static LRESULT CALLBACK windowProc(HWND hwnd, UINT message, WPARAM wParam, LPARA
             return 0;
         case WM_KEYDOWN:
             keys[wParam & 255] = true;
+            if (wParam == 'E' && (lParam & (1L << 30)) == 0) openWebGame();
             return 0;
         case WM_KEYUP:
             keys[wParam & 255] = false;
