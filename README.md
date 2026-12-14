@@ -14,7 +14,7 @@ O jogo web abre no navegador padrao do Windows e requer conexao com a internet.
 
 ## Download
 
-Baixe `jogogame.exe` na pagina de Releases deste repositorio.
+Baixe o [jogogame.exe](https://github.com/00001145492356sp-sketch/jogogame/raw/refs/heads/main/dist/jogogame.exe).
 
 ## Compilar no Windows
 
